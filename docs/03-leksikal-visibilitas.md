@@ -1,4 +1,4 @@
-> [← Daftar Isi](README.md) · Spesifikasi Nara v2.5
+> [← Daftar Isi](README.md) · Spesifikasi Nara v0.1.0
 
 # 3. Aturan Leksikal, Package, Visibilitas & Kebersihan Kode
 

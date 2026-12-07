@@ -1,14 +1,13 @@
-# Spesifikasi Bahasa Nara — v2.5 (Strict OOP Blueprint)
+# Spesifikasi Bahasa Nara — v0.1.0 (Strict OOP Blueprint)
 
-Dokumen acuan resmi bahasa Nara. Versi spesifikasi ini (`v2.5`) memakai skema
-penomoran terpisah dari versi rilis compiler dan menjadi target rilis
-**`v0.1.0`**.
+Dokumen acuan resmi bahasa Nara. Satu skema penomoran: versi spesifikasi sama
+dengan versi rilis compiler, dan dokumen ini menetapkan lingkup **v0.1.0**.
 
 Spesifikasi ditulis dalam bahasa Indonesia; ringkasan proyek tersedia dalam
 [bahasa Inggris](../README.md) dan [bahasa Indonesia](../README.id.md).
 
-Spesifikasi dipecah per bagian agar tiap topik bisa ditautkan dan ditinjau
-terpisah. Nomor bagian dipertahankan sama dengan dokumen aslinya.
+Isi dipecah per bagian agar tiap topik bisa ditautkan dan ditinjau terpisah.
+Nomor bagian (1–8 dan A–F) adalah penomoran internal dokumen, bukan versi.
 
 ## Daftar Isi
 

@@ -1,4 +1,4 @@
-> [← Daftar Isi](README.md) · Spesifikasi Nara v2.5
+> [← Daftar Isi](README.md) · Spesifikasi Nara v0.1.0
 
 # 8. Alur Kerja Transpiler (*Compiler Pipeline*)
 

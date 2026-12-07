@@ -1,4 +1,4 @@
-> [← 5. Tata Bahasa & Sintaks](README.md) · Spesifikasi Nara v2.5
+> [← 5. Tata Bahasa & Sintaks](README.md) · Spesifikasi Nara v0.1.0
 
 # B. Variabel, Konstanta & Pointer (*Pass-by-Reference*)
 

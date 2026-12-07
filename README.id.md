@@ -25,8 +25,8 @@ Target desain: runtime dan toolchain Go, dengan ergonomi Kotlin/C#/TypeScript �
 > **Status:** tahap awal. Yang sudah ada di `main` baru kerangka paket Go:
 > `internal/token` masih stub (`package token`), `cmd/nara/main.go` hanya mencetak
 > teks, dan seluruh paket pipeline lainnya masih `.gitkeep`; ditambah Makefile dan
-> CI. Spesifikasi acuan adalah **v2.5** ([`docs/`](docs/README.md)), menargetkan
-> rilis compiler **v0.1.0**.
+> CI. Spesifikasi acuan adalah [`docs/`](docs/README.md), berversi **v0.1.0**
+> mengikuti rilis compiler pertama.
 
 ## Prinsip Desain
 
@@ -145,7 +145,7 @@ proyek_ku/
 Router CLI memanggil `Main.run(os.Args[1:])` tanpa sub-command, atau
 `<Nama>.run(os.Args[2:])` bila argumen pertama cocok dengan file di `command/`.
 
-## Fitur Bahasa (spesifikasi v2.5)
+## Fitur Bahasa (spesifikasi v0.1.0)
 
 - **Pewarisan & polimorfisme** — `class Admin : User, Penyapa`, `super(...)`,
   `super.method()`, `virtual` di parent, `override` di child.
@@ -210,7 +210,7 @@ nara-lang/
 │   └── runtime/               # template runtime Go yang disuntikkan
 ├── testdata/{valid,invalid}/  # golden test: lolos vs harus gagal
 ├── examples/                  # contoh proyek Nara utuh
-├── docs/                      # spesifikasi bahasa (v2.5, dipecah per bagian)
+├── docs/                      # spesifikasi bahasa (v0.1.0, dipecah per bagian)
 ├── Makefile                   # build, test, clean, install
 ├── go.mod
 └── LICENSE                    # Apache-2.0
@@ -222,19 +222,20 @@ Folder bertanda `.gitkeep` belum berisi implementasi.
 
 | Berkas | Isi |
 | :--- | :--- |
-| [`docs/`](docs/README.md) | Spesifikasi bahasa v2.5 (Strict OOP Blueprint) — acuan resmi untuk v0.1.0, dipecah per bagian: arsitektur, proyek & CLI, leksikal & visibilitas, tipe, sintaks, interop stdlib, pemetaan transpilasi, pipeline. |
+| [`docs/`](docs/README.md) | Spesifikasi bahasa v0.1.0 (Strict OOP Blueprint) — acuan resmi rilis pertama, dipecah per bagian: arsitektur, proyek & CLI, leksikal & visibilitas, tipe, sintaks, interop stdlib, pemetaan transpilasi, pipeline. |
 | [`SECURITY.md`](SECURITY.md) | Kebijakan pelaporan kerentanan dan cakupan *attack surface* compiler. |
 | [`AI_POLICY.md`](AI_POLICY.md) | Aturan penggunaan AI dalam kontribusi. |
 | [`LICENSE`](LICENSE) | Apache License 2.0. |
 
 ## Roadmap
 
-Spesifikasi v2.5 mencakup seluruh fitur di atas. Estimasi implementasi penuh
+Spesifikasi v0.1.0 mencakup seluruh fitur di atas. Estimasi implementasi penuh
 sekitar **~1075 jam** (~10 bulan pada kapasitas 24 jam/minggu), jauh di atas
-anggaran awal 13 minggu; karena itu ada usulan memangkas v0.1.0 menjadi front
-end + `try`/`catch`/`throw` + `map[K]V` + `for ... in` (~430 jam), dengan
+anggaran awal 13 minggu; karena itu ada usulan memangkas lingkup v0.1.0 menjadi
+front end + `try`/`catch`/`throw` + `map[K]V` + `for ... in` (~430 jam), dengan
 `interface` dan `virtual`/`override` (memakai interface Go, bukan vtable manual)
-dipindah ke v0.2. Keputusan belum final.
+dipindah ke v0.2 — yang juga berarti memangkas spesifikasi ini. Keputusan belum
+final.
 
 - [ ] Token — jenis token, keyword, posisi baris/kolom (paket masih stub)
 - [ ] Lexer — ASI, komentar `#`

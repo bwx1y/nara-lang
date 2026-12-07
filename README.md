@@ -25,9 +25,9 @@ Kotlin/C#/TypeScript — `companion object`, `virtual`/`override` inheritance,
 > **Status:** early stage. `main` currently holds only the Go package skeleton:
 > `internal/token` is still a stub (`package token`), `cmd/nara/main.go` just
 > prints text, and every other pipeline package is still `.gitkeep`; plus the
-> Makefile and CI. The reference specification is **v2.5**
-> ([`docs/`](docs/README.md), written in Indonesian), targeting compiler
-> release **v0.1.0**.
+> Makefile and CI. The reference specification is [`docs/`](docs/README.md)
+> (written in Indonesian), versioned **v0.1.0** to match the first compiler
+> release.
 
 ## Design Principles
 
@@ -146,7 +146,7 @@ my_project/
 The CLI router calls `Main.run(os.Args[1:])` when there is no sub-command, or
 `<Name>.run(os.Args[2:])` when the first argument matches a file in `command/`.
 
-## Language Features (spec v2.5)
+## Language Features (spec v0.1.0)
 
 - **Inheritance & polymorphism** — `class Admin : User, Greeter`, `super(...)`,
   `super.method()`, `virtual` in the parent, `override` in the child.
@@ -211,7 +211,7 @@ nara-lang/
 │   └── runtime/               # injected Go runtime templates
 ├── testdata/{valid,invalid}/  # golden tests: pass vs must fail
 ├── examples/                  # complete Nara projects
-├── docs/                      # language specification (v2.5, split per section)
+├── docs/                      # language specification (v0.1.0, split per section)
 ├── Makefile                   # build, test, clean, install
 ├── go.mod
 └── LICENSE                    # Apache-2.0
@@ -223,19 +223,20 @@ Folders marked `.gitkeep` contain no implementation yet.
 
 | File | Contents |
 | :--- | :--- |
-| [`docs/`](docs/README.md) | Language specification v2.5 (Strict OOP Blueprint) — the official reference for v0.1.0, split per section: architecture, project & CLI, lexical & visibility, types, syntax, stdlib interop, transpilation mapping, pipeline. Written in Indonesian. |
+| [`docs/`](docs/README.md) | Language specification v0.1.0 (Strict OOP Blueprint) — the official reference for the first release, split per section: architecture, project & CLI, lexical & visibility, types, syntax, stdlib interop, transpilation mapping, pipeline. Written in Indonesian. |
 | [`SECURITY.md`](SECURITY.md) | Vulnerability reporting policy and compiler *attack surface* scope. |
 | [`AI_POLICY.md`](AI_POLICY.md) | Rules for AI usage in contributions. |
 | [`LICENSE`](LICENSE) | Apache License 2.0. |
 
 ## Roadmap
 
-Spec v2.5 covers every feature above. The full implementation is estimated at
+The v0.1.0 spec covers every feature above. Full implementation is estimated at
 **~1075 hours** (~10 months at 24 hours/week), far above the original 13-week
-budget; there is therefore a proposal to cut v0.1.0 down to the front end +
-`try`/`catch`/`throw` + `map[K]V` + `for ... in` (~430 hours), moving
+budget; there is therefore a proposal to shrink the v0.1.0 scope to the front
+end + `try`/`catch`/`throw` + `map[K]V` + `for ... in` (~430 hours), moving
 `interface` and `virtual`/`override` (using Go interfaces instead of a manual
-vtable) to v0.2. The decision is not final.
+vtable) to v0.2 — which would also require trimming this spec. The decision is
+not final.
 
 - [ ] Token — token kinds, keywords, line/column positions (package still a stub)
 - [ ] Lexer — ASI, `#` comments

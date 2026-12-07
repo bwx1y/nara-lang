@@ -1,6 +1,6 @@
 # 5. Tata Bahasa & Sintaks (*Syntax Rules*)
 
-> [← Daftar Isi](../README.md) · Spesifikasi Nara v2.5
+> [← Daftar Isi](../README.md) · Spesifikasi Nara v0.1.0
 
 Aturan sintaks dikelompokkan menjadi enam sub-bagian. Setiap sub-bagian memuat
 definisi aturan beserta contoh kode yang menjadi acuan parser dan code generator.
