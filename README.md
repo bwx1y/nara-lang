@@ -2,41 +2,45 @@
 
 # Nara
 
-*Bahasa pemrograman Strict OOP yang ditranspilasi ke Go.*
+*A strict OOP programming language that compiles to Go.*
 
 [![Go](https://img.shields.io/badge/Go-1.27-00ADD8?logo=go&logoColor=white)](https://go.dev)
 [![CI](https://github.com/bwx1y/nara-lang/actions/workflows/ci.yml/badge.svg)](https://github.com/bwx1y/nara-lang/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 
+**English** · [Bahasa Indonesia](README.id.md)
+
 </div>
 
-Nara adalah bahasa pemrograman general-purpose dengan **Strict OOP**: seluruh
-logika program wajib berada di dalam `class` atau `interface` — tidak ada fungsi
-top-level, tidak ada variabel global. Compiler Nara menghasilkan kode Go, lalu
-menyerahkan kompilasi akhir ke toolchain Go sehingga keluarannya berupa satu
-biner native dengan manajemen memori *garbage-collected*.
+Nara is a general-purpose programming language with **Strict OOP**: every piece
+of program logic must live inside a `class` or `interface` — no top-level
+functions, no global variables. The Nara compiler emits Go source and hands the
+final compilation to the Go toolchain, so the output is a single native binary
+with *garbage-collected* memory management.
 
-Target desain: runtime dan toolchain Go, dengan ergonomi Kotlin/C#/TypeScript —
-`companion object`, pewarisan `virtual`/`override`, *method overloading*,
-`try`/`catch` bertipe, dan import gaya TypeScript.
+Design target: the Go runtime and toolchain, with the ergonomics of
+Kotlin/C#/TypeScript — `companion object`, `virtual`/`override` inheritance,
+*method overloading*, typed `try`/`catch`, and TypeScript-style imports.
 
-> **Status:** tahap awal. Yang sudah ada di `main` baru definisi token
-> (`internal/token`), kerangka CLI, Makefile, dan CI. Parser, semantic analyzer,
-> code generator, dan builder masih berupa placeholder (`.gitkeep`). Spesifikasi
-> acuan adalah **v2.5**, menargetkan rilis compiler **v0.1.0**.
+> **Status:** early stage. `main` currently holds only the Go package skeleton:
+> `internal/token` is still a stub (`package token`), `cmd/nara/main.go` just
+> prints text, and every other pipeline package is still `.gitkeep`; plus the
+> Makefile and CI. The reference specification is **v2.5**
+> ([`docs/spesifikasi_v2_5.md`](docs/spesifikasi_v2_5.md)), targeting compiler
+> release **v0.1.0**.
 
-## Prinsip Desain
+## Design Principles
 
-| Prinsip | Konsekuensi |
+| Principle | Consequence |
 | :--- | :--- |
-| **Strict OOP** | Top-level file hanya boleh berisi `import`, `class`, dan `interface`. Semua perilaku hidup di dalam method. |
-| **Static typing** | `internal/sema` adalah satu-satunya sumber kebenaran untuk tipe, visibilitas, overloading, dan resolusi simbol. Go compiler hanya backend kompilasi. |
-| **Visibilitas 4 tingkat** | `pub`, `protected`, `mod` (satu folder/package), `priv` (default) — divalidasi sebelum transpilasi. |
-| **Kebersihan dipaksa** | Variabel lokal dan `import` yang tidak terpakai menggagalkan `nara run` dan `nara build`. |
-| **Error sebagai nilai** | `try`/`catch`/`throw` dengan *typed catch* polimorfik, plus `is` / `as` / `as?`. |
-| **Satu folder = satu package Go** | File `.nara` dalam satu folder bebas saling merujuk; *circular import* antar-folder ditolak. |
+| **Strict OOP** | A top-level file may only contain `import`, `class`, and `interface`. All behavior lives inside methods. |
+| **Static typing** | `internal/sema` is the single source of truth for types, visibility, overloading, and symbol resolution. The Go compiler is only the compilation backend. |
+| **4-level visibility** | `pub`, `protected`, `mod` (one folder/package), `priv` (default) — validated before transpilation. |
+| **Enforced cleanliness** | Unused local variables and `import`s fail `nara run` and `nara build`. |
+| **Errors as values** | `try`/`catch`/`throw` with polymorphic *typed catch*, plus `is` / `as` / `as?`. |
+| **One folder = one Go package** | `.nara` files in the same folder may reference each other freely; *circular imports* between folders are rejected. |
 
-## Contoh
+## Example
 
 ```nara
 pub class User {
@@ -44,7 +48,7 @@ pub class User {
         pub DEFAULT_ROLE: const str = "member"
 
         pub func createGuest() -> User {
-            return new User("Tamu", 0)
+            return new User("Guest", 0)
         }
     }
 
@@ -61,7 +65,7 @@ pub class User {
     }
 
     pub virtual func greet() -> str {
-        return "Halo, " + self.name
+        return "Hello, " + self.name
     }
 }
 
@@ -81,7 +85,7 @@ pub class Admin : User {
 pub class Main {
     pub func run(args: []str) {
         role: str = User.DEFAULT_ROLE
-        u: User = new Admin("Budi", 30, 1)
+        u: User = new Admin("John", 30, 1)
 
         if u is Admin {
             admin: Admin = u as Admin
@@ -91,173 +95,173 @@ pub class Main {
         safe: Admin = u as? Admin
 
         printLn(role)                        # member
-        printLn(User.createGuest().greet())  # Halo, Tamu
+        printLn(User.createGuest().greet())  # Hello, Guest
     }
 }
 ```
 
-## Instalasi
+## Installation
 
-Prasyarat: [Go](https://go.dev) — `go.mod` mendeklarasikan `go 1.27.4`, dan
-workflow CI memakai `1.23` dengan `check-latest: true`.
+Prerequisite: [Go](https://go.dev) — `go.mod` declares `go 1.27.4`, and the CI
+workflow uses `1.23` with `check-latest: true`.
 
 ```bash
 git clone https://github.com/bwx1y/nara-lang
 cd nara-lang
 make build        # → bin/nara
-# atau tanpa Makefile:
+# or without the Makefile:
 go install ./cmd/nara
 ```
 
-Target Makefile yang tersedia: `build`, `test`, `clean`, `install`.
+Available Makefile targets: `build`, `test`, `clean`, `install`.
 
 ## CLI (target v0.1.0)
 
-Perintah berikut adalah kontrak yang ditetapkan spesifikasi; handler-nya belum
-diimplementasikan (`cmd/nara/main.go` masih stub).
+The commands below are the contract defined by the specification; their handlers
+are not implemented yet (`cmd/nara/main.go` is still a stub).
 
-| Perintah | Fungsi |
+| Command | Function |
 | :--- | :--- |
-| `nara init <nama>` | Membuat `config.yaml` dan `src/main.nara`. |
-| `nara run` | Transpilasi ke direktori sementara lalu langsung eksekusi. |
-| `nara build` | Mengompilasi `src/` + `command/` menjadi satu biner di `build/`. |
-| `nara add command <nama>` | Membuat `command/<nama>.nara` dengan class PascalCase. |
+| `nara init <name>` | Creates `config.yaml` and `src/main.nara`. |
+| `nara run` | Transpiles to a temporary directory and executes immediately. |
+| `nara build` | Compiles `src/` + `command/` into a single binary in `build/`. |
+| `nara add command <name>` | Creates `command/<name>.nara` with a PascalCase class. |
 
-Struktur proyek yang dihasilkan:
+The generated project structure:
 
 ```text
-proyek_ku/
+my_project/
 ├── config.yaml            # name, version, go_version, entry, dependencies
 ├── src/
-│   ├── main.nara          # wajib: pub class Main { pub func run(args: []str) }
-│   └── models/            # satu folder = satu package Go
+│   ├── main.nara          # required: pub class Main { pub func run(args: []str) }
+│   └── models/            # one folder = one Go package
 │       ├── user.nara
 │       └── admin.nara
-├── command/               # dibuat oleh `nara add command`
+├── command/               # created by `nara add command`
 │   └── migrate.nara       # pub class Migrate { pub func run(args: []str) }
 └── build/
-    └── proyek_ku          # biner tunggal
+    └── my_project         # single binary
 ```
 
-Router CLI memanggil `Main.run(os.Args[1:])` tanpa sub-command, atau
-`<Nama>.run(os.Args[2:])` bila argumen pertama cocok dengan file di `command/`.
+The CLI router calls `Main.run(os.Args[1:])` when there is no sub-command, or
+`<Name>.run(os.Args[2:])` when the first argument matches a file in `command/`.
 
-## Fitur Bahasa (spesifikasi v2.5)
+## Language Features (spec v2.5)
 
-- **Pewarisan & polimorfisme** — `class Admin : User, Penyapa`, `super(...)`,
-  `super.method()`, `virtual` di parent, `override` di child.
-- **Overloading** — dibedakan berdasarkan jumlah/tipe parameter, dipetakan ke Go
-  lewat *name mangling* (`Log_str`, `Log_str_int`).
-- **`companion object`** — konstanta dan utility method statis gaya Kotlin.
-- **Import gaya TypeScript** — `import { User } from "models/user"`, alias `as`,
-  dan wildcard folder `"models/*"`.
-- **Koleksi** — `[]T`, `map[K]V`; `.len()`, `.isEmpty()`, `.push()`, `.delete()`,
-  `.has()`.
-- **String berbasis rune** — `teks[i]`, `teks.len()`, dan `for ch in teks`
-  beroperasi pada karakter Unicode; akses byte lewat `.bytes()` / `.byteLen()`.
-- **Pointer eksplisit** — `*T` dengan operator `&` dan `*` untuk pass-by-reference
-  tipe primitif.
-- **Kontrol alur** — `if`/`elif`/`else`, ternary dengan `then`, `for` gaya C,
-  `for` kondisi, serta lima bentuk `for ... in`.
-- **Error & casting** — hierarki `Error` → `NilAccessError`, `ParseError`;
-  `catch err: MathError` menangkap seluruh subclass-nya.
+- **Inheritance & polymorphism** — `class Admin : User, Greeter`, `super(...)`,
+  `super.method()`, `virtual` in the parent, `override` in the child.
+- **Overloading** — distinguished by parameter count/type, mapped to Go through
+  *name mangling* (`Log_str`, `Log_str_int`).
+- **`companion object`** — Kotlin-style static constants and utility methods.
+- **TypeScript-style imports** — `import { User } from "models/user"`, `as`
+  aliases, and folder wildcards `"models/*"`.
+- **Collections** — `[]T`, `map[K]V`; `.len()`, `.isEmpty()`, `.push()`,
+  `.delete()`, `.has()`.
+- **Rune-based strings** — `text[i]`, `text.len()`, and `for ch in text` operate
+  on Unicode characters; byte access via `.bytes()` / `.byteLen()`.
+- **Explicit pointers** — `*T` with `&` and `*` operators for pass-by-reference
+  of primitive types.
+- **Control flow** — `if`/`elif`/`else`, ternary with `then`, C-style `for`,
+  condition `for`, and five `for ... in` forms.
+- **Errors & casting** — `Error` → `NilAccessError`, `ParseError` hierarchy;
+  `catch err: MathError` catches every subclass of it.
 
-## Pipeline Compiler
+## Compiler Pipeline
 
 ```mermaid
 flowchart TD
-    A["Sumber .nara di src/ & command/ + config.yaml"] --> B["1. Lexer<br/>tokenisasi + ASI berbasis newline"]
-    B --> C["2. Parser<br/>validasi Strict OOP, PascalCase, AST"]
-    C --> D["3. Semantic Analyzer<br/>simbol, tipe, visibilitas, overloading, override"]
+    A["Nara sources in src/ & command/ + config.yaml"] --> B["1. Lexer<br/>tokenization + newline-based ASI"]
+    B --> C["2. Parser<br/>Strict OOP validation, PascalCase, AST"]
+    C --> D["3. Semantic Analyzer<br/>symbols, types, visibility, overloading, override"]
     D --> E["4. Code Gen<br/>package per folder, vtable, mangling, runtime, CLI router"]
-    E --> F["5. go build<br/>biner tunggal di build/"]
+    E --> F["5. go build<br/>single binary in build/"]
 ```
 
-| Nara | Ditranspilasi ke Go |
+| Nara | Transpiles to Go |
 | :--- | :--- |
 | `printLn("hi")` | `fmt.Println("hi")` |
-| `x.toStr()` | konversi `strconv` |
+| `x.toStr()` | `strconv` conversion |
 | `arr.push(x)` | `arr = append(arr, x)` |
 | `m.has(k)` | `runtime.MapHas(m, k)` |
-| `teks[i]` | `runtime.StrAt(teks, i)` |
-| `teks.len()` | `utf8.RuneCountInString(teks)` |
-| `companion object` | singleton package-level berprefiks (`User__Companion`) |
+| `text[i]` | `runtime.StrAt(text, i)` |
+| `text.len()` | `utf8.RuneCountInString(text)` |
+| `companion object` | prefixed package-level singleton (`User__Companion`) |
 | `log(s: str)` / `log(s: str, n: int)` | `Log_str` / `Log_str_int` |
-| `catch err: MathError { ... }` | type switch pada error yang di-recover |
-| `u is Admin` / `u as Admin` / `u as? Admin` | type assertion; `as` melempar `Error`, `as?` menghasilkan `nil` |
-| `try { return 42 } catch ...` | *control flag* di luar IIFE `func() { defer ... }()` |
+| `catch err: MathError { ... }` | type switch on the recovered error |
+| `u is Admin` / `u as Admin` / `u as? Admin` | type assertion; `as` throws `Error`, `as?` yields `nil` |
+| `try { return 42 } catch ...` | *control flag* outside the `func() { defer ... }()` IIFE |
 
-## Struktur Repositori
+## Repository Structure
 
 ```text
 nara-lang/
-├── .github/workflows/ci.yml   # go test pada setiap push & pull request
-├── cmd/nara/main.go           # entry point binary CLI `nara` (stub)
+├── .github/workflows/ci.yml   # go test on every push & pull request
+├── cmd/nara/main.go           # entry point of the `nara` CLI binary (stub)
 ├── internal/
-│   ├── token/                 # ✅ definisi jenis token, keyword, posisi baris/kolom
-│   ├── lexer/                 # tokenisasi, komentar `#`, ASI
-│   ├── ast/                   # node AST (Class, Interface, Method, Stmt, Expr)
-│   ├── parser/                # recursive descent / Pratt parser, validasi Strict OOP
-│   ├── sema/                  # symbol table, type checker, visibilitas, overloading
+│   ├── token/                 # stub `package token` — token kinds not defined yet
+│   ├── lexer/                 # tokenization, `#` comments, ASI
+│   ├── ast/                   # AST nodes (Class, Interface, Method, Stmt, Expr)
+│   ├── parser/                # recursive descent / Pratt parser, Strict OOP validation
+│   ├── sema/                  # symbol table, type checker, visibility, overloading
 │   ├── codegen/               # AST → `.go` (vtable, mangling, try/catch, CLI router)
-│   ├── builder/               # temp dir, `go.mod` generator, eksekusi `go build`
-│   ├── cli/                   # handler `init`, `run`, `build`, `add command`
-│   ├── config/                # parser & validator `config.yaml`
-│   ├── diagnostics/           # format pesan error (file, baris, kolom, kode)
-│   └── runtime/               # template runtime Go yang disuntikkan
-├── testdata/{valid,invalid}/  # golden test: lolos vs harus gagal
-├── examples/                  # contoh proyek Nara utuh
-├── docs/                      # spesifikasi bahasa
+│   ├── builder/               # temp dir, `go.mod` generator, `go build` execution
+│   ├── cli/                   # `init`, `run`, `build`, `add command` handlers
+│   ├── config/                # `config.yaml` parser & validator
+│   ├── diagnostics/           # error message formatting (file, line, column, code)
+│   └── runtime/               # injected Go runtime templates
+├── testdata/{valid,invalid}/  # golden tests: pass vs must fail
+├── examples/                  # complete Nara projects
+├── docs/                      # language specification
 ├── Makefile                   # build, test, clean, install
 ├── go.mod
 └── LICENSE                    # Apache-2.0
 ```
 
-Folder bertanda `.gitkeep` belum berisi implementasi.
+Folders marked `.gitkeep` contain no implementation yet.
 
-## Dokumen
+## Documents
 
-| Berkas | Isi |
+| File | Contents |
 | :--- | :--- |
-| [`docs/spesifikasi_v2_5.md`](docs/spesifikasi_v2_5.md) | Spesifikasi bahasa v2.5 (Strict OOP Blueprint) — acuan resmi untuk v0.1.0. Berkas ini masih kosong di repo. |
-| [`SECURITY.md`](SECURITY.md) | Kebijakan pelaporan kerentanan dan cakupan *attack surface* compiler. |
-| [`AI_POLICY.md`](AI_POLICY.md) | Aturan penggunaan AI dalam kontribusi. |
+| [`docs/spesifikasi_v2_5.md`](docs/spesifikasi_v2_5.md) | Language specification v2.5 (Strict OOP Blueprint) — the official reference for v0.1.0. |
+| [`SECURITY.md`](SECURITY.md) | Vulnerability reporting policy and compiler *attack surface* scope. |
+| [`AI_POLICY.md`](AI_POLICY.md) | Rules for AI usage in contributions. |
 | [`LICENSE`](LICENSE) | Apache License 2.0. |
 
 ## Roadmap
 
-Spesifikasi v2.5 mencakup seluruh fitur di atas. Estimasi implementasi penuh
-sekitar **~1075 jam** (~10 bulan pada kapasitas 24 jam/minggu), jauh di atas
-anggaran awal 13 minggu; karena itu ada usulan memangkas v0.1.0 menjadi front
-end + `try`/`catch`/`throw` + `map[K]V` + `for ... in` (~430 jam), dengan
-`interface` dan `virtual`/`override` (memakai interface Go, bukan vtable manual)
-dipindah ke v0.2. Keputusan belum final.
+Spec v2.5 covers every feature above. The full implementation is estimated at
+**~1075 hours** (~10 months at 24 hours/week), far above the original 13-week
+budget; there is therefore a proposal to cut v0.1.0 down to the front end +
+`try`/`catch`/`throw` + `map[K]V` + `for ... in` (~430 hours), moving
+`interface` and `virtual`/`override` (using Go interfaces instead of a manual
+vtable) to v0.2. The decision is not final.
 
-- [x] Token — jenis token, keyword, posisi baris/kolom
-- [ ] Lexer — ASI, komentar `#`
-- [ ] Parser — validasi Strict OOP, AST
-- [ ] Semantic analyzer — tipe, visibilitas 4 tingkat, overloading, override
-- [ ] Code generator — transpilasi ke Go
+- [ ] Token — token kinds, keywords, line/column positions (package still a stub)
+- [ ] Lexer — ASI, `#` comments
+- [ ] Parser — Strict OOP validation, AST
+- [ ] Semantic analyzer — types, 4-level visibility, overloading, override
+- [ ] Code generator — transpile to Go
 - [ ] Builder & CLI — `init`, `run`, `build`, `add command`
-- [ ] Pembungkus standard library Go (Opsi A: wrapper OOP yang melempar `Error`)
+- [ ] Go standard library wrappers (Option A: OOP wrapper that throws `Error`)
 
-## Kontribusi
+## Contributing
 
-Issue dan pull request terbuka. Baca [`AI_POLICY.md`](AI_POLICY.md) lebih dulu:
-penggunaan AI sebagai alat diperbolehkan, tetapi komentar dan penjelasan PR harus
-ditulis manusia, dan agen otonom tidak boleh dipakai untuk berkontribusi.
+Issues and pull requests are open. Read [`AI_POLICY.md`](AI_POLICY.md) first:
+using AI as a tool is allowed, but PR comments and explanations must be written
+by humans, and autonomous agents must not be used to contribute.
 
-Pekerjaan compiler mengikuti konvensi *golden test*: tambahkan pasangan kasus
-`.nara` di `testdata/valid` (harus lolos dan berjalan) atau `testdata/invalid`
-(harus gagal — variabel tak terpakai, pelanggaran akses `priv`/`mod`, dan
-sejenisnya) beserta output atau pesan error yang diharapkan.
+Compiler work follows the *golden test* convention: add a paired `.nara` case
+under `testdata/valid` (must compile and run) or `testdata/invalid` (must fail —
+unused variables, `priv`/`mod` access violations, and the like) together with its
+expected output or error message.
 
-## Keamanan
+## Security
 
-Jangan laporkan kerentanan lewat issue atau PR publik. Gunakan
+Do not report vulnerabilities through public issues or PRs. Use
 [GitHub Security Advisories](https://github.com/bwx1y/nara-lang/security/advisories/new);
-detail cakupan ada di [`SECURITY.md`](SECURITY.md).
+details of the scope are in [`SECURITY.md`](SECURITY.md).
 
-## Lisensi
+## License
 
-Dirilis di bawah [Apache License 2.0](LICENSE).
+Released under the [Apache License 2.0](LICENSE).
