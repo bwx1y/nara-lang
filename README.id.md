@@ -26,7 +26,7 @@ Target desain: runtime dan toolchain Go, dengan ergonomi Kotlin/C#/TypeScript â€
 > `internal/token` masih stub (`package token`), `cmd/nara/main.go` hanya mencetak
 > teks, dan seluruh paket pipeline lainnya masih `.gitkeep`; ditambah Makefile dan
 > CI. Spesifikasi acuan adalah [`docs/`](docs/README.md), berversi **v0.1.0**
-> mengikuti rilis compiler pertama.
+> mengikuti rilis compiler pertama (ditulis dalam bahasa Inggris).
 
 ## Prinsip Desain
 

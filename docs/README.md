@@ -1,50 +1,51 @@
-# Spesifikasi Bahasa Nara — v0.1.0 (Strict OOP Blueprint)
+# Nara Language Specification — v0.1.0 (Strict OOP Blueprint)
 
-Dokumen acuan resmi bahasa Nara. Satu skema penomoran: versi spesifikasi sama
-dengan versi rilis compiler, dan dokumen ini menetapkan lingkup **v0.1.0**.
+The official reference for the Nara language. A single versioning scheme is used:
+the specification version equals the compiler release version, and this document
+defines the scope of **v0.1.0**.
 
-Spesifikasi ditulis dalam bahasa Indonesia; ringkasan proyek tersedia dalam
-[bahasa Inggris](../README.md) dan [bahasa Indonesia](../README.id.md).
+Content is split per section so each topic can be linked and reviewed on its
+own. Section numbers (1–8 and A–F) are internal document numbering, not
+versions.
 
-Isi dipecah per bagian agar tiap topik bisa ditautkan dan ditinjau terpisah.
-Nomor bagian (1–8 dan A–F) adalah penomoran internal dokumen, bukan versi.
+## Table of Contents
 
-## Daftar Isi
-
-| # | Bagian | Isi |
+| # | Section | Contents |
 | :--- | :--- | :--- |
-| 1 | [Ikhtisar Arsitektur](01-ikhtisar.md) | Identitas bahasa, paradigma Strict OOP, sistem tipe, target eksekusi |
-| 2 | [Struktur Proyek, Konfigurasi & CLI](02-struktur-proyek.md) | Folder standar, `config.yaml`, perintah CLI, kontrak entry point & sub-command |
-| 3 | [Aturan Leksikal, Package & Visibilitas](03-leksikal-visibilitas.md) | Komentar `#`, ASI, aturan penamaan, 1 folder = 1 package, 4 tingkat visibilitas |
-| 4 | [Kata Kunci, Tipe Data & Built-in](04-tipe-dan-builtin.md) | Keyword, prioritas operator, tipe primitif/koleksi, fungsi cetak, konversi, hierarki `Error` |
-| 5 | [Tata Bahasa & Sintaks](05-sintaks/README.md) | Seluruh aturan sintaks — lihat rincian di bawah |
-| 6 | [Interoperabilitas Standard Library Go](06-interop-stdlib.md) | Opsi A (wrapper OOP) vs Opsi B (auto-throw bridge) — dalam perancangan |
-| 7 | [Pemetaan Transpilasi Nara → Go](07-pemetaan-transpilasi.md) | Strategi konkret tiap fitur saat diturunkan ke Go |
-| 8 | [Alur Kerja Transpiler](08-pipeline.md) | Pipeline Lexer → Parser → Sema → Code Gen → `go build` |
+| 1 | [Architecture Overview](01-overview.md) | Language identity, Strict OOP paradigm, type system, execution target |
+| 2 | [Project Structure, Configuration & CLI](02-project-structure.md) | Standard folders, `config.yaml`, CLI commands, entry point & sub-command contracts |
+| 3 | [Lexical Rules, Packages & Visibility](03-lexical-and-visibility.md) | `#` comments, ASI, naming rules, one folder = one package, 4 visibility levels |
+| 4 | [Keywords, Types & Built-ins](04-types-and-builtins.md) | Keywords, operator precedence, primitive/collection types, print functions, conversions, `Error` hierarchy |
+| 5 | [Grammar & Syntax](05-syntax/README.md) | Every syntax rule — see the breakdown below |
+| 6 | [Go Standard Library Interoperability](06-stdlib-interop.md) | Option A (OOP wrapper) vs Option B (auto-throw bridge) — under design |
+| 7 | [Nara → Go Transpilation Mapping](07-transpilation-mapping.md) | Concrete strategy for each feature when lowered to Go |
+| 8 | [Compiler Pipeline](08-pipeline.md) | Lexer → Parser → Sema → Code Gen → `go build` |
 
-### Bagian 5 — Tata Bahasa & Sintaks
+### Section 5 — Grammar & Syntax
 
-| Sub | Berkas | Isi |
+| Sub | File | Contents |
 | :--- | :--- | :--- |
-| A | [Impor Modul (Gaya TypeScript)](05-sintaks/01-import.md) | `import { User } from "models/user"`, alias `as`, wildcard `models/*` |
-| B | [Variabel, Konstanta & Pointer](05-sintaks/02-variabel-pointer.md) | Inisialisasi wajib, pass-by-reference objek, `*T` dengan `&` dan `*` |
-| C | [Operasi Koleksi & String](05-sintaks/03-koleksi-string.md) | `arr[i]`, `arr.len()`, `push`, `has`, `delete`, string berbasis rune |
-| D | [Pemrograman Berorientasi Objek](05-sintaks/04-oop.md) | `class`, `init`, `companion object`, `virtual`/`override`, `super`, overloading |
-| E | [Error Handling & Type Casting](05-sintaks/05-error-casting.md) | `try`/`catch` bertipe, `throw`, `is`, `as`, `as?` |
-| F | [Kontrol Alur](05-sintaks/06-kontrol-alur.md) | `if`/`elif`/`else`, ternary `then`, `for` gaya C, `for` kondisi, lima bentuk `for ... in` |
+| A | [Module Imports (TypeScript style)](05-syntax/01-imports.md) | `import { User } from "models/user"`, `as` alias, `models/*` wildcard |
+| B | [Variables, Constants & Pointers](05-syntax/02-variables-and-pointers.md) | Mandatory initialization, object pass-by-reference, `*T` with `&` and `*` |
+| C | [Collection & String Operations](05-syntax/03-collections-and-strings.md) | `arr[i]`, `arr.len()`, `push`, `has`, `delete`, rune-based strings |
+| D | [Object-Oriented Programming](05-syntax/04-oop.md) | `class`, `init`, `companion object`, `virtual`/`override`, `super`, overloading |
+| E | [Error Handling & Type Casting](05-syntax/05-errors-and-casting.md) | Typed `try`/`catch`, `throw`, `is`, `as`, `as?` |
+| F | [Control Flow](05-syntax/06-control-flow.md) | `if`/`elif`/`else`, `then` ternary, C-style `for`, condition `for`, five `for ... in` forms |
 
-## Cara Membaca
+## How to Read This
 
-- **Kontributor compiler:** bagian 8 (pipeline) lalu 7 (pemetaan transpilasi)
-  memberi gambaran implementasi; bagian 3 dan 4 mendefinisikan apa yang harus
-  divalidasi `internal/sema`.
-- **Pengguna bahasa:** bagian 2 (workflow CLI) lalu bagian 5 (sintaks).
-- **Peninjau desain:** bagian 1, 3, dan 6 memuat keputusan arsitektur yang masih
-  terbuka (khususnya siapa otoritas type checking dan strategi interop stdlib).
+- **Compiler contributors:** section 8 (pipeline) then 7 (transpilation mapping)
+  gives the implementation picture; sections 3 and 4 define what
+  `internal/sema` must validate.
+- **Language users:** section 2 (CLI workflow) then section 5 (syntax).
+- **Design reviewers:** sections 1, 3, and 6 hold the architectural decisions
+  that are still open (in particular who owns type checking and the stdlib
+  interop strategy).
 
 ## Status
 
-Bagian ini adalah **dokumen desain**, bukan deskripsi implementasi. Di `main`,
-baru `internal/token` yang berisi kode; parser, sema, codegen, dan builder masih
-placeholder. Estimasi biaya implementasi penuh dan usulan pemangkasan lingkup
-v0.1.0 ada di [README proyek](../README.id.md#roadmap).
+This is a **design document**, not a description of the implementation. On
+`main`, only `internal/token` contains code; the parser, sema, codegen, and
+builder are still placeholders. The full implementation cost estimate and the
+proposal to trim the v0.1.0 scope live in the
+[project README](../README.md#roadmap).

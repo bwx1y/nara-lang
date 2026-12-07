@@ -25,9 +25,8 @@ Kotlin/C#/TypeScript — `companion object`, `virtual`/`override` inheritance,
 > **Status:** early stage. `main` currently holds only the Go package skeleton:
 > `internal/token` is still a stub (`package token`), `cmd/nara/main.go` just
 > prints text, and every other pipeline package is still `.gitkeep`; plus the
-> Makefile and CI. The reference specification is [`docs/`](docs/README.md)
-> (written in Indonesian), versioned **v0.1.0** to match the first compiler
-> release.
+> Makefile and CI. The reference specification is [`docs/`](docs/README.md),
+> versioned **v0.1.0** to match the first compiler release.
 
 ## Design Principles
 
@@ -223,7 +222,7 @@ Folders marked `.gitkeep` contain no implementation yet.
 
 | File | Contents |
 | :--- | :--- |
-| [`docs/`](docs/README.md) | Language specification v0.1.0 (Strict OOP Blueprint) — the official reference for the first release, split per section: architecture, project & CLI, lexical & visibility, types, syntax, stdlib interop, transpilation mapping, pipeline. Written in Indonesian. |
+| [`docs/`](docs/README.md) | Language specification v0.1.0 (Strict OOP Blueprint) — the official reference for the first release, split per section: architecture, project & CLI, lexical & visibility, types, syntax, stdlib interop, transpilation mapping, pipeline. |
 | [`SECURITY.md`](SECURITY.md) | Vulnerability reporting policy and compiler *attack surface* scope. |
 | [`AI_POLICY.md`](AI_POLICY.md) | Rules for AI usage in contributions. |
 | [`LICENSE`](LICENSE) | Apache License 2.0. |
