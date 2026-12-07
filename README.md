@@ -26,7 +26,7 @@ Kotlin/C#/TypeScript — `companion object`, `virtual`/`override` inheritance,
 > `internal/token` is still a stub (`package token`), `cmd/nara/main.go` just
 > prints text, and every other pipeline package is still `.gitkeep`; plus the
 > Makefile and CI. The reference specification is **v2.5**
-> ([`docs/spesifikasi_v2_5.md`](docs/spesifikasi_v2_5.md)), targeting compiler
+> ([`docs/`](docs/README.md), written in Indonesian), targeting compiler
 > release **v0.1.0**.
 
 ## Design Principles
@@ -211,7 +211,7 @@ nara-lang/
 │   └── runtime/               # injected Go runtime templates
 ├── testdata/{valid,invalid}/  # golden tests: pass vs must fail
 ├── examples/                  # complete Nara projects
-├── docs/                      # language specification
+├── docs/                      # language specification (v2.5, split per section)
 ├── Makefile                   # build, test, clean, install
 ├── go.mod
 └── LICENSE                    # Apache-2.0
@@ -223,7 +223,7 @@ Folders marked `.gitkeep` contain no implementation yet.
 
 | File | Contents |
 | :--- | :--- |
-| [`docs/spesifikasi_v2_5.md`](docs/spesifikasi_v2_5.md) | Language specification v2.5 (Strict OOP Blueprint) — the official reference for v0.1.0. |
+| [`docs/`](docs/README.md) | Language specification v2.5 (Strict OOP Blueprint) — the official reference for v0.1.0, split per section: architecture, project & CLI, lexical & visibility, types, syntax, stdlib interop, transpilation mapping, pipeline. Written in Indonesian. |
 | [`SECURITY.md`](SECURITY.md) | Vulnerability reporting policy and compiler *attack surface* scope. |
 | [`AI_POLICY.md`](AI_POLICY.md) | Rules for AI usage in contributions. |
 | [`LICENSE`](LICENSE) | Apache License 2.0. |

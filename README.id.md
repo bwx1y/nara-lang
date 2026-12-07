@@ -25,8 +25,8 @@ Target desain: runtime dan toolchain Go, dengan ergonomi Kotlin/C#/TypeScript �
 > **Status:** tahap awal. Yang sudah ada di `main` baru kerangka paket Go:
 > `internal/token` masih stub (`package token`), `cmd/nara/main.go` hanya mencetak
 > teks, dan seluruh paket pipeline lainnya masih `.gitkeep`; ditambah Makefile dan
-> CI. Spesifikasi acuan adalah **v2.5** ([`docs/spesifikasi_v2_5.md`](docs/spesifikasi_v2_5.md)),
-> menargetkan rilis compiler **v0.1.0**.
+> CI. Spesifikasi acuan adalah **v2.5** ([`docs/`](docs/README.md)), menargetkan
+> rilis compiler **v0.1.0**.
 
 ## Prinsip Desain
 
@@ -210,7 +210,7 @@ nara-lang/
 │   └── runtime/               # template runtime Go yang disuntikkan
 ├── testdata/{valid,invalid}/  # golden test: lolos vs harus gagal
 ├── examples/                  # contoh proyek Nara utuh
-├── docs/                      # spesifikasi bahasa
+├── docs/                      # spesifikasi bahasa (v2.5, dipecah per bagian)
 ├── Makefile                   # build, test, clean, install
 ├── go.mod
 └── LICENSE                    # Apache-2.0
@@ -222,7 +222,7 @@ Folder bertanda `.gitkeep` belum berisi implementasi.
 
 | Berkas | Isi |
 | :--- | :--- |
-| [`docs/spesifikasi_v2_5.md`](docs/spesifikasi_v2_5.md) | Spesifikasi bahasa v2.5 (Strict OOP Blueprint) — acuan resmi untuk v0.1.0. |
+| [`docs/`](docs/README.md) | Spesifikasi bahasa v2.5 (Strict OOP Blueprint) — acuan resmi untuk v0.1.0, dipecah per bagian: arsitektur, proyek & CLI, leksikal & visibilitas, tipe, sintaks, interop stdlib, pemetaan transpilasi, pipeline. |
 | [`SECURITY.md`](SECURITY.md) | Kebijakan pelaporan kerentanan dan cakupan *attack surface* compiler. |
 | [`AI_POLICY.md`](AI_POLICY.md) | Aturan penggunaan AI dalam kontribusi. |
 | [`LICENSE`](LICENSE) | Apache License 2.0. |
